@@ -13,11 +13,17 @@ cv:
     projects:
       - name: '[DoPolitics](https://dopolitics.org)'
         date: 2026
-        summary: The idea behind this project was to give voters one plain-language place to hold their members of Congress accountable. Enter an address and see who represents you, how they vote, how often they show up and what the bills behind those votes do. Live since November 2026 and updated every night from government data.
+        summary: 'Enter a street address and see everyone elected to hold power over it: your members of Congress, with how they vote, how often they show up and the bills behind their votes, and your state officials in all 50 states, from legislators to courts, utility commissions and elected boards. Live since November 2026 and updated every night from government data.'
         highlights:
-          - 'Runs on Render from an infrastructure-as-code Blueprint: a Python and FastAPI web service, managed PostgreSQL with PostGIS, and six nightly cron jobs that load votes, bills and members with retries and incremental downloads.'
-          - Every change goes through a pull request with required lint, test and browser-test checks in GitHub Actions (750+ pytest tests against a real Postgres, 27 Playwright browser tests), plus rate limiting, strict security headers and addresses that are never logged.
-          - Plain-language bill summaries are drafted with the Claude API under a nightly spending cap and reviewed by hand. I tuned the prompt over three review rounds, from 23 to 32 approvals out of 33.
+          - 'Runs on Render from an infrastructure-as-code Blueprint: a Python and FastAPI web service, managed PostgreSQL with PostGIS for point-in-polygon district lookups, and seven cron jobs that load votes, bills, members and state offices, each state in its own transaction so one bad file never stops the rest.'
+          - 'Every change goes through a pull request with required lint, type, test and browser-test checks in GitHub Actions: 1,600 tests against a real Postgres, including 59 Playwright browser tests, across 130+ merged pull requests.'
+          - Plain-language bill summaries and descriptions of 439 state offices are drafted with the Claude API under a spending cap, only from official sources, with length rules enforced in code; I reviewed all 1,100+ by hand (about 45 hours) before launch.
+      - name: '[State Officeholders](https://github.com/jrwiegsDev/state-officeholders)'
+        date: 2026
+        summary: 'A public-domain dataset of every elected state office in the US, 439 offices across all 50 states: how each is chosen, who holds it, and a quoted official source for every fact.'
+        highlights:
+          - Each state is a YAML file checked against strict Pydantic models and a generated JSON Schema, with 205 tests, lint and type checks in GitHub Actions CI.
+          - 'Built as a data contract for DoPolitics: every data change is load-tested against the app before merge, and DoPolitics checks each nightly load against a pinned version of the models, falling back to the pinned data for any state that fails.'
       - name: '[Newsletter and Website API, Local Democratic Club](https://github.com/jrwiegsDev/otown-dems-newsletter)'
         start_date: 2025-10
         end_date: 2026-09

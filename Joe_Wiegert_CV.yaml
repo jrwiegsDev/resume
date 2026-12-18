@@ -16,7 +16,7 @@ cv:
         summary: 'Enter a street address and see everyone elected to hold power over it: your members of Congress, with how they vote, how often they show up and the bills behind their votes, and your state officials in all 50 states, from legislators to courts, utility commissions and elected boards. Live since November 2026 and updated every night from government data.'
         highlights:
           - 'Runs on Render from an infrastructure-as-code Blueprint: a Python and FastAPI web service, managed PostgreSQL with PostGIS for point-in-polygon district lookups, and seven cron jobs that load votes, bills, members and state offices, each state in its own transaction so one bad file never stops the rest.'
-          - 'Every change goes through a pull request with required lint, type, test and browser-test checks in GitHub Actions: 1,600 tests against a real Postgres, including 59 Playwright browser tests, across 130+ merged pull requests.'
+          - 'Every change goes through a pull request with required lint, type, test and browser-test checks in GitHub Actions: 1,700 tests against a real Postgres, including 72 Playwright browser tests, across 160+ merged pull requests.'
           - Plain-language bill summaries and descriptions of 439 state offices are drafted with the Claude API under a spending cap, only from official sources, with length rules enforced in code; I reviewed all 1,100+ by hand (about 45 hours) before launch.
       - name: '[State Officeholders](https://github.com/jrwiegsDev/state-officeholders)'
         date: 2026

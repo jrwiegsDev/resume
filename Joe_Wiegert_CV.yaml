@@ -1,4 +1,9 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/rendercv/rendercv/refs/tags/v2.8/schema.json
+# One file, two resumes. Build them with create-resume-g and create-resume-p.
+# A line with no label goes in both. A line labeled "general:" or "political:"
+# goes only in that version.
+section_order:
+  general: [experience, projects, skills, education]
+  political: [projects, experience, skills, education]
 cv:
   name: Joe Wiegert
   headline: Backend Developer
@@ -13,21 +18,27 @@ cv:
     projects:
       - name: '[DoPolitics](https://dopolitics.org)'
         date: 2026
-        summary: 'Enter a street address and see everyone elected to hold power over it: your members of Congress, with how they vote, how often they show up and the bills behind their votes, and your state officials in all 50 states, from legislators to courts, utility commissions and elected boards. Live since November 2026 and updated every night from government data.'
+        summary:
+          general: A web app that shows the elected officials for any US street address, from Congress to state offices in all 50 states. Live since November 2026 and updated every night from government data.
+          political: 'Enter a street address and see everyone elected to hold power over it: your members of Congress, with how they vote, how often they show up and the bills behind their votes, and your state officials in all 50 states, from legislators to courts, utility commissions and elected boards. Live since November 2026 and updated every night from government data.'
         highlights:
           - 'Runs on Render from an infrastructure-as-code Blueprint: a Python and FastAPI web service, managed PostgreSQL with PostGIS for point-in-polygon district lookups, and seven cron jobs that load votes, bills, members and state offices, each state in its own transaction so one bad file never stops the rest.'
           - 'Every change goes through a pull request with required lint, type, test and browser-test checks in GitHub Actions: 1,700 tests against a real Postgres, including 72 Playwright browser tests, across 160+ merged pull requests.'
-          - Plain-language bill summaries and descriptions of 439 state offices are drafted with the Claude API under a spending cap, only from official sources, with length rules enforced in code; I reviewed all 1,100+ by hand (about 45 hours) before launch.
+          - political: Plain-language bill summaries and descriptions of 439 state offices are drafted with the Claude API under a spending cap, only from official sources, with length rules enforced in code; I reviewed all 1,100+ by hand (about 45 hours) before launch.
       - name: '[State Officeholders](https://github.com/jrwiegsDev/state-officeholders)'
         date: 2026
         summary: 'A public-domain dataset of every elected state office in the US, 439 offices across all 50 states: how each is chosen, who holds it, and a quoted official source for every fact.'
         highlights:
-          - Each state is a YAML file checked against strict Pydantic models and a generated JSON Schema, with 205 tests, lint and type checks in GitHub Actions CI.
+          - political: Each state is a YAML file checked against strict Pydantic models and a generated JSON Schema, with 205 tests, lint and type checks in GitHub Actions CI.
           - 'Built as a data contract for DoPolitics: every data change is load-tested against the app before merge, and DoPolitics checks each nightly load against a pinned version of the models, falling back to the pinned data for any state that fails.'
-      - name: '[Newsletter and Website API, Local Democratic Club](https://github.com/jrwiegsDev/otown-dems-newsletter)'
+      - name:
+          general: '[Newsletter and Website API](https://github.com/jrwiegsDev/otown-dems-newsletter)'
+          political: '[Newsletter and Website API, Local Democratic Club](https://github.com/jrwiegsDev/otown-dems-newsletter)'
         start_date: 2025-10
         end_date: 2026-09
-        summary: The idea behind this project was to replace the club's emails from a personal Gmail account, which exposed every recipient's address, with a private subscriber list, a newsletter pipeline, an event calendar and a weekly issue poll. Sunset in September 2026, when the club decided to focus on its social media presence and shut down the website.
+        summary:
+          general: A private subscriber list, newsletter pipeline, event calendar and weekly poll for a local club, replacing emails that exposed every recipient's address.
+          political: The idea behind this project was to replace the club's emails from a personal Gmail account, which exposed every recipient's address, with a private subscriber list, a newsletter pipeline, an event calendar and a weekly issue poll. Sunset in September 2026, when the club decided to focus on its social media presence and shut down the website.
         highlights:
           - Built the Node.js and Express REST API, live WebSocket poll results, MongoDB data model, password-protected admin dashboard and SMTP email pipeline.
           - In production for a year, the list grew to 179 subscribers, and it delivered 3,200+ emails in its last six months, with 26+ events and 42 weeks of poll results run through the dashboard.
@@ -61,6 +72,10 @@ cv:
         position: Digital Organizing Intern
         start_date: 2024-08
         end_date: 2024-11
+        highlights:
+          general:
+            - Evaluated and processed a dataset of 98,000+ applicants, applying logical criteria to filter for program suitability.
+            - Provided technical support and troubleshooting for users of Strive, Scale to Win, HubSpot and Zendesk.
     skills:
       - label: Languages
         details: Python, SQL (PostgreSQL, PostGIS)
@@ -73,7 +88,12 @@ cv:
       - label: AI
         details: Claude API (Messages, Batch), Claude Code with MCP
       - label: Also
-        details: JavaScript, Node.js, Express, MongoDB, React, pandas, Excel, Tableau, Linear, Notion, Zendesk
+        details:
+          general: JavaScript, Node.js, Express, MongoDB, React, pandas, Excel, Tableau
+          political: JavaScript, Node.js, Express, MongoDB, React, pandas, Excel, Tableau, Linear, Notion, Zendesk
+      - general:
+          label: Tools
+          details: Linear, Notion, Zendesk, HubSpot, Strive, Scale to Win
     education:
       - institution: Southern Illinois University Edwardsville
         area: Civil Engineering

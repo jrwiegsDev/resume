@@ -78,7 +78,7 @@ cv:
             - Provided technical support and troubleshooting for users of Strive, Scale to Win, HubSpot and Zendesk.
     skills:
       - label: Languages
-        details: Python, SQL (PostgreSQL, PostGIS)
+        details: Python, SQL (PostgreSQL, PostGIS), JavaScript, HTML/CSS
       - label: Backend
         details: FastAPI, Pydantic, psycopg, Alembic, REST API design, HTTP caching
       - label: Testing
@@ -88,9 +88,7 @@ cv:
       - label: AI
         details: Claude API (Messages, Batch), Claude Code with MCP
       - label: Also
-        details:
-          general: JavaScript, Node.js, Express, MongoDB, React, pandas, Excel, Tableau
-          political: JavaScript, Node.js, Express, MongoDB, React, pandas, Excel, Tableau, Linear, Notion, Zendesk
+        details: Node.js, Express, MongoDB, React, pandas, Excel, Tableau
       - general:
           label: Tools
           details: Linear, Notion, Zendesk, HubSpot, Strive, Scale to Win
